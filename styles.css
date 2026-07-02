@@ -1,0 +1,472 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f5f0;
+  --ink: #17201b;
+  --muted: #62706a;
+  --panel: #ffffff;
+  --line: #d9dfd7;
+  --accent: #176b5b;
+  --accent-2: #d85f35;
+  --sun: #f6bb42;
+  --rain: #3f7fbf;
+  --cloud: #a6b0b8;
+  --button-bg: #ffffff;
+  --button-hover: #f6fbf9;
+  --card-bg: #fbfcfa;
+  --today-bg: #f4fbf8;
+  --condition-ink: #2c3732;
+  --error-bg: #fff8f4;
+  --error-ink: #8a351a;
+  --shadow: 0 20px 50px rgba(34, 44, 39, 0.12);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+  --bg: #111819;
+  --ink: #edf4ef;
+  --muted: #a7b7b0;
+  --panel: #172121;
+  --line: #30403d;
+  --accent: #70d6bd;
+  --accent-2: #ff936b;
+  --sun: #f5c04d;
+  --rain: #75a9e6;
+  --cloud: #8d9aa3;
+  --button-bg: #1d2928;
+  --button-hover: #243331;
+  --card-bg: #1b2726;
+  --today-bg: #17302d;
+  --condition-ink: #dce8e2;
+  --error-bg: #321f19;
+  --error-ink: #ffc4ae;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(145deg, rgba(23, 107, 91, 0.13), transparent 34%),
+    linear-gradient(315deg, rgba(216, 95, 53, 0.13), transparent 34%),
+    var(--bg);
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  gap: 18px;
+}
+
+.current-panel,
+.forecast-panel {
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.current-panel {
+  min-height: 560px;
+  border-radius: 8px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 24px;
+}
+
+.forecast-panel {
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.topbar,
+.section-heading,
+.status-row,
+.temperature-wrap,
+.actions,
+.forecast-card,
+.metrics {
+  display: flex;
+}
+
+.topbar,
+.section-heading,
+.temperature-wrap,
+.forecast-card {
+  justify-content: space-between;
+}
+
+.topbar,
+.temperature-wrap {
+  align-items: flex-start;
+}
+
+.actions {
+  gap: 8px;
+}
+
+.city-picker {
+  width: min(100%, 240px);
+  margin-top: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.city-picker span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.city-picker select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 38px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.city-picker select:hover,
+.city-picker select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.eyebrow,
+.updated,
+.section-heading p,
+.forecast-date,
+.forecast-meta span,
+.metrics span {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  max-width: 8ch;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--button-hover);
+}
+
+.icon-button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+  transform: none;
+}
+
+.icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.moon-icon,
+body.dark-mode .sun-icon {
+  display: none;
+}
+
+body.dark-mode .moon-icon {
+  display: block;
+}
+
+.status-row {
+  gap: 16px;
+  align-items: center;
+}
+
+.weather-mark {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  background: var(--sun);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset -14px -14px 0 rgba(255, 255, 255, 0.28);
+}
+
+.weather-mark.cloud::before,
+.weather-mark.rain::before,
+.weather-mark.snow::before,
+.weather-mark.fog::before {
+  content: "";
+  position: absolute;
+  width: 74px;
+  height: 34px;
+  left: 20px;
+  bottom: 15px;
+  border-radius: 999px;
+  background: var(--cloud);
+  box-shadow: -18px 5px 0 -4px #c3cbd1, 16px 7px 0 -3px #8f9ba4;
+}
+
+.weather-mark.rain::after,
+.weather-mark.snow::after {
+  content: "";
+  position: absolute;
+  left: 35px;
+  bottom: -10px;
+  width: 8px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--rain);
+  box-shadow: 19px 0 0 var(--rain), 38px 0 0 var(--rain);
+}
+
+.weather-mark.snow::after {
+  width: 10px;
+  height: 10px;
+  background: #d8ecf2;
+  box-shadow: 19px 0 0 #d8ecf2, 38px 0 0 #d8ecf2;
+}
+
+.weather-mark.fog {
+  background: #dce2e0;
+}
+
+.weather-mark.fog::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: 22px;
+  width: 62px;
+  height: 4px;
+  border-radius: 999px;
+  background: #8c9996;
+  box-shadow: 0 12px 0 #a8b1ae;
+}
+
+.condition {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.updated {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.temperature {
+  margin: 0;
+  font-size: clamp(4.8rem, 13vw, 8rem);
+  line-height: 0.82;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.temperature span {
+  font-size: 0.3em;
+  vertical-align: super;
+}
+
+.metrics {
+  min-width: 145px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metrics div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.metrics span,
+.metrics strong {
+  display: block;
+}
+
+.metrics span {
+  margin-bottom: 5px;
+  font-size: 0.78rem;
+}
+
+.metrics strong {
+  font-size: 1.2rem;
+}
+
+.section-heading {
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.section-heading p {
+  margin-bottom: 3px;
+  text-align: right;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.forecast-card {
+  min-height: 132px;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-bg);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(34, 44, 39, 0.16);
+}
+
+body.dark-mode .forecast-card:hover {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+}
+
+.forecast-card.today {
+  border-color: rgba(23, 107, 91, 0.45);
+  background: var(--today-bg);
+}
+
+.forecast-day {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.forecast-date {
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+.forecast-condition {
+  margin-bottom: 0;
+  font-size: 0.93rem;
+  color: var(--condition-ink);
+}
+
+.forecast-temp {
+  margin: 0;
+  text-align: right;
+  font-size: 1.65rem;
+  font-weight: 820;
+}
+
+.forecast-meta {
+  margin-top: 10px;
+  display: grid;
+  gap: 5px;
+  text-align: right;
+  font-size: 0.84rem;
+}
+
+.error {
+  padding: 18px;
+  border: 1px solid rgba(216, 95, 53, 0.5);
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error-ink);
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 850px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    padding: 18px 0;
+  }
+
+  .current-panel {
+    min-height: 470px;
+    position: static;
+  }
+}
+
+@media (max-width: 580px) {
+  .app-shell {
+    width: min(100% - 20px, 1120px);
+  }
+
+  .current-panel,
+  .forecast-panel {
+    padding: 18px;
+  }
+
+  .temperature-wrap,
+  .section-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .metrics {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading p {
+    text-align: left;
+  }
+
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}

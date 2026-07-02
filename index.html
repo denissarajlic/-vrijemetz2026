@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vrijeme u Bosni</title>
+    <link rel="preconnect" href="https://api.open-meteo.com">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="current-panel" aria-labelledby="city-title">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow" id="countryLabel">Bosna i Hercegovina</p>
+            <h1 id="city-title">Vrijeme Sarajevo</h1>
+            <label class="city-picker">
+              <span id="cityLabel">Grad</span>
+              <select id="citySelect" aria-label="Choose city">
+                <option value="sarajevo">Sarajevo</option>
+                <option value="banja-luka">Banja Luka</option>
+                <option value="tuzla">Tuzla</option>
+                <option value="zenica">Zenica</option>
+                <option value="mostar">Mostar</option>
+                <option value="bijeljina">Bijeljina</option>
+                <option value="prijedor">Prijedor</option>
+                <option value="brcko">Brcko</option>
+              </select>
+            </label>
+            <label class="city-picker">
+              <span id="languageLabel">Jezik</span>
+              <select id="languageSelect" aria-label="Choose language">
+                <option value="bs">Bosanski</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="icon-button" id="themeButton" type="button" aria-label="Promijeni temu" aria-pressed="false">
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.99 13.28A8.5 8.5 0 1 1 10.72 3.01a6.5 6.5 0 1 0 10.27 10.27Z"></path>
+              </svg>
+            </button>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Osvjezi vrijeme">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 1-15.36 6.36M3 12A9 9 0 0 1 18.36 5.64"></path>
+                <path d="M21 4v6h-6M3 20v-6h6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <div class="weather-mark" id="currentIcon" aria-hidden="true"></div>
+          <div>
+            <p class="condition" id="currentCondition">Ucitavanje</p>
+            <p class="updated" id="updatedAt">Preuzimanje najnovije prognoze</p>
+          </div>
+        </div>
+
+        <div class="temperature-wrap">
+          <p class="temperature" id="currentTemp">--<span>&deg;C</span></p>
+          <div class="metrics">
+            <div>
+              <span id="humidityLabel">Vlaznost</span>
+              <strong id="currentHumidity">--%</strong>
+            </div>
+            <div>
+              <span id="feelsLikeLabel">Osjecaj</span>
+              <strong id="feelsLike">--&deg;C</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast-panel" aria-labelledby="forecast-title">
+        <div class="section-heading">
+          <h2 id="forecast-title">Prognoza za 8 dana</h2>
+          <p id="summaryText">Danas i narednih 7 dana</p>
+        </div>
+        <div class="forecast-grid" id="forecastGrid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
